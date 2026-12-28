@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "description": "Calibrador de Buzos Universal",
   "main": "main.js",
-  "scripts": {
+    "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis"
+    "dist": "electron-builder --win nsis --publish never"
   },
+
   "build": {
     "appId": "com.sanalejo.calibradorbuzosuniversal",
     "productName": "Calibrador de Buzos Universal",
