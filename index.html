@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=54fa831a-a0b9-4ce7-b3b1-e18d89972245
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+ <meta name="viewport" content="width=980, initial-scale=0.38, user-scalable=yes">
+  <meta name="theme-color" content="#102238">
+  <title>Calibrador de Buzos Universal</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icono.png">
+  <link rel="stylesheet" href="estilos.css?v=4">
+</head>
+<body>
+<div id="pantalla-inicio" class="pantalla-inicio">
+  <img src="icono.png" alt="Calibrador de Buzos Universal" class="logo-inicio">
+  <div class="texto-inicio">
+    <p class="titulo-splash">El motor detrás de este sueño</p>
+    <p class="subtitulo-splash">En memoria de Antonio Barrios</p>
+  </div>
+</div>
+
+  <header class="barra-titulo">
+    <img src="logo.png.jpg" onerror="this.onerror=null; this.src='logo.png';" alt="Calibrador de Buzos Universal" class="banner-logo">
+    <div class="grupo-botones-header">
+      <button id="btn-guardar" type="button" class="btn-accion btn-verde" data-i18n="btnGuardar">GUARDAR</button>
+<button id="btn-trabajos" type="button" class="btn-accion btn-azul"><span data-i18n="btnTrabajos">MIS TRABAJOS</span> (<span id="contador-trabajos">0</span>)</button>
+<button id="btn-imprimir" type="button" class="btn-accion btn-gris" data-i18n="btnImprimir">IMPRIMIR / PDF</button>
+<button id="btn-reset" type="button" class="btn-reset" data-i18n="btnReset">NUEVO / RESET</button>
+      <select id="sel-idioma" class="select-idioma" title="Idioma / Language">
+  <option value="es">🌐 ES</option>
+  <option value="en">🇺🇸 EN</option>
+  <option value="ru">🇷🇺 RU</option>
+  <option value="pt">🇧🇷 PT</option>
+</select>
+    </div>
+  </header>
+
+  <section class="panel-vehiculo">
+    <div class="titulo-ficha">
+       <h3 data-i18n="secVehiculo">Datos del Vehículo / Orden</h3>
+      <span id="badge-trabajo-actual" class="badge-orden">TRABAJO NUEVO (SIN GUARDAR)</span>
+    </div>
+    <div class="grid-vehiculo">
+      <div class="campo-vehiculo">
+        <label>Cliente / Orden:</label>
+        <input type="text" id="veh-cliente" placeholder="EJ. JUAN PÉREZ / OT-104">
+      </div>
+      <div class="campo-vehiculo">
+        <label>Marca:</label>
+        <input type="text" id="veh-marca" placeholder="EJ. NISSAN">
+      </div>
+      <div class="campo-vehiculo">
+        <label>Modelo:</label>
+        <input type="text" id="veh-modelo" placeholder="EJ. FRONTIER">
+      </div>
+      <div class="campo-vehiculo">
+        <label>Año:</label>
+        <input type="text" id="veh-anio" placeholder="EJ. 2018">
+      </div>
+      <div class="campo-vehiculo">
+        <label>Motor / Código:</label>
+        <input type="text" id="veh-motor" placeholder="EJ. 2.5L QR25DE">
+      </div>
+    </div>
+  </section>
+
+  <section class="panel-control">
+       <div class="caja-config">
+          <h3 data-i18n="secMotor">Configuración del Motor</h3>
+       <div class="fila-input">
+      <label data-i18n="lblCilindros">Cilindros:</label>
+      <select id="cilindros">
+        <option value="NA" selected>N/A</option>
+        <option value="4">4 Cilindros</option>
+        <option value="6">6 Cilindros</option>
+        <option value="8">8 Cilindros</option>
+      </select>
+    </div>
+        <div class="fila-input">
+      <label data-i18n="lblBancos">Bancos:</label>
+      <select id="bancos">
+        <option value="NA" selected>N/A</option>
+        <option value="1" data-i18n="optBancoLinea">1 Banco (En línea)</option>
+        <option value="2" data-i18n="optBancosV">2 Bancos (En V)</option>
+      </select>
+    </div>
+    <div class="fila-input">
+      <label data-i18n="lblValvulas">Válvulas x Cil:</label>
+      <select id="valvulas">
+        <option value="NA" selected>N/A</option>
+        <option value="4">4 Válvulas</option>
+        <option value="2">2 Válvulas</option>
+      </select>
+    </div>
+    <div class="fila-input">
+      <label data-i18n="lblUnidad">Unidad:</label>
+      <select id="unidad">
+        <option value="NA" selected>N/A</option>
+        <option value="mm" data-i18n="optMilimetros">Milímetros (mm)</option>
+        <option value="in" data-i18n="optPulgadas">Pulgadas (in)</option>
+      </select>
+    </div>
+    <div class="fila-input">
+      <label data-i18n="lblEscalon">Escalón Buzo:</label>
+      <select id="escalon">
+        <option value="NA" selected>N/A</option>
+        <option value="5">5 (0.05 mm)</option>
+        <option value="2">2 (0.02 mm)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="caja-especificas">
+      <h3 data-i18n="secEspecificas">Medidas Específicas</h3>
+      <div class="scroll-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thArbol">Árbol</th>
+              <th data-i18n="thMinimo">Mínimo</th>
+              <th data-i18n="thMaximo">Máximo</th>
+              <th data-i18n="thIdeal">Medida Ideal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-i18n="admision">ADMISIÓN</strong></td>
+              <td><input type="number" step="0.001" id="adm-min" placeholder="0.15"></td>
+              <td><input type="number" step="0.001" id="adm-max" placeholder="0.25"></td>
+              <td><input type="number" step="0.001" id="adm-ideal" placeholder="0.20"></td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="escape">ESCAPE</strong></td>
+              <td><input type="number" step="0.001" id="esc-min" placeholder="0.25"></td>
+              <td><input type="number" step="0.001" id="esc-max" placeholder="0.35"></td>
+              <td><input type="number" step="0.001" id="esc-ideal" placeholder="0.30"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <main class="zona-trabajo">
+    <div class="tabla-principal-contenedor">
+      <div class="barra-modo">
+        <span data-i18n="lblModoReparto">Modo de Reparto:</span>
+        <select id="modo-reparto">
+          <option value="PENDIENTE" data-i18n="optPendiente">PENDIENTE</option>
+          <option value="AUTOMATICO" data-i18n="optAutomatico">AUTOMÁTICO</option>
+          <option value="MANUAL" data-i18n="optManual">MANUAL</option>
+        </select>
+        <span id="aviso-remedicion" class="aviso-remedicion oculto">MODO COMPROBACIÓN: CAPTURA LA NUEVA LUZ MEDIDA PARA VALIDAR</span>
+      </div>
+
+      <div class="scroll-tabla">
+        <table id="tabla-valvulas">
+          <thead>
+            <tr>
+              <th data-i18n="thBanco">Banco</th>
+              <th data-i18n="thCilindro">Cilindro</th>
+              <th data-i18n="thArbol">Árbol</th>
+              <th data-i18n="thPosicion">Posición</th>
+              <th data-i18n="thBuzoActual">Buzo Actual</th>
+              <th data-i18n="thLuzMedida">Luz Medida</th>
+              <th data-i18n="thLuzIdeal">Luz Ideal</th>
+              <th data-i18n="thEstado">Estado</th>
+              <th data-i18n="thBuzoNecesario">Buzo Necesario</th>
+              <th data-i18n="thRecomendado">Recomendado</th>
+              <th data-i18n="thDisponibles">Disponibles</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-valvulas"></tbody>
+        </table>
+      </div>
+    </div>
+
+        <aside class="inventario-contenedor">
+      <h3 data-i18n="secInventario">Inventario Buzos</h3>
+      <table id="tabla-inventario">
+        <thead>
+          <tr>
+            <th data-i18n="thBuzo">Buzo</th>
+            <th data-i18n="thTotal">Total</th>
+            <th data-i18n="thSobrantes">Sobrantes</th>
+          </tr>
+        </thead>
+              <tbody id="cuerpo-inventario"></tbody>
+      </table>
+
+      <div id="bloque-faltantes" class="bloque-faltantes oculto" style="margin-top: 14px; border-top: 2px solid #cbd5e1; padding-top: 10px;">
+        <h3 data-i18n="secFaltantes" style="color: #ff6b6b; margin-bottom: 6px;">Buzos Faltantes a Comprar</h3>
+        <button type="button" id="btn-calc-faltantes" data-i18n="btnCalcFaltantes" class="btn-aplicar oculto" style="background: #e67e22; margin-bottom: 8px; width: 100%;" disabled>
+          CALCULAR FALTANTES
+        </button>
+        <table id="tabla-faltantes">
+          <thead>
+            <tr>
+              <th data-i18n="thMedida">Medida</th>
+              <th data-i18n="thCantidad">Cantidad</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-faltantes"></tbody>
+        </table>
+      </div>
+
+      <div id="contenedor-btn-aplicar" class="contenedor-btn-aplicar oculto">
+        <button type="button" id="btn-aplicar-reparto" class="btn-aplicar" disabled data-i18n="btnAplicarReparto">
+
+          APLICAR REPARTO Y RE-MEDIR
+        </button>
+        <small id="texto-ayuda-aplicar" class="texto-ayuda-aplicar"></small>
+      </div>
+    </aside>
+  </main>
+
+  <section class="buzo-sin-numero">
+    <div class="cabecera-sn">
+      <h3 data-i18n="secSinNumero">Calculadora de Buzo sin Número (Rellenar Manualmente)</h3>
+      <button type="button" id="btn-agregar-sn" class="btn-accion btn-azul" data-i18n="btnAgregarFila">+ AGREGAR FILA</button>
+    </div>
+    <div class="scroll-tabla">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="thBanco">Banco</th>
+            <th data-i18n="thCilindro">Cilindro</th>
+            <th data-i18n="thArbol">Árbol</th>
+            <th data-i18n="thPosicion">Posición</th>
+            <th data-i18n="thBuzoConocido">Buzo Conocido</th>
+            <th data-i18n="thLuzConocido">Luz c/Conocido</th>
+            <th data-i18n="thLuzBorrado">Luz c/Borrado</th>
+            <th data-i18n="thNumeroReal">Número Real del Buzo</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-sin-numero">
+          <tr>
+            <td><input type="text" placeholder="BANCO 1"></td>
+            <td><input type="text" placeholder="CIL 1"></td>
+            <td><input type="text" placeholder="ADMISIÓN"></td>
+            <td><input type="text" placeholder="BUZO 1"></td>
+            <td><input type="number" class="sn-buzo" placeholder="507"></td>
+            <td><input type="number" step="0.001" class="sn-conocido" placeholder="0.20"></td>
+            <td><input type="number" step="0.001" class="sn-borrado" placeholder="0.25"></td>
+            <td class="sn-resultado">-</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<!-- SECCIÓN: OBSERVACIONES / COMENTARIOS -->
+<section class="buzo-sin-numero bloque-observaciones">
+  <div class="fila-superior-sin-numero">
+    <h3 data-i18n="secObservaciones">OBSERVACIONES / COMENTARIOS</h3>
+  </div>
+  <textarea
+    id="txt-observaciones"
+    class="campo-observaciones"
+    data-i18n-ph="phObservaciones"
+    rows="4"
+    placeholder="Escribe aquí refacciones faltantes, trabajos realizados, recomendaciones al cliente o notas del motor..."
+  ></textarea>
+</section>
+
+  <!-- MODAL MIS TRABAJOS GUARDADOS -->
+  <div id="modal-trabajos" class="modal-fondo oculto">
+    <div class="modal-caja">
+      <div class="modal-header">
+        <h3>Trabajos Guardados en Taller</h3>
+        <button type="button" id="btn-cerrar-modal" class="btn-cerrar-modal">✕</button>
+      </div>
+      <div id="lista-trabajos-guardados" class="lista-trabajos"></div>
+    </div>
+  </div>
+
+ <script src="idiomas.js"></script>
+ <script src="app.js"></script>
+  <script src="prueba.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="54fa831a-a0b9-4ce7-b3b1-e18d89972245" data-app-host="app.netlify.com" data-account-tier="free"></script>

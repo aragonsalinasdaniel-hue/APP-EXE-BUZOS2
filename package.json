@@ -1,0 +1,29 @@
+{
+  "name": "calibrador-de-buzos-universal",
+  "version": "1.0.0",
+  "description": "Calibrador de Buzos Universal",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.sanalejo.calibradorbuzosuniversal",
+    "productName": "Calibrador de Buzos Universal",
+    "win": {
+      "target": "nsis",
+      "icon": "icono.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Calibrador de Buzos Universal"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}
