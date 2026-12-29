@@ -7,7 +7,7 @@ function createWindow() {
   const mainWindow = new BrowserWindow({
     width: 1280,
     height: 820,
-    icon: path.join(__dirname, 'icono.png'),
+    icon: path.join(__dirname, 'icono.ic'),
     autoHideMenuBar: true,
     webPreferences: {
       nodeIntegration: false,

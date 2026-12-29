@@ -13,7 +13,7 @@
     "productName": "CALIBRADOR DE BUZOS UNIVERSAL",
     "win": {
       "target": "nsis",
-      "icon": "icono.png"
+      "icon": "icono.ico"
     },
     "nsis": {
       "oneClick": false,
