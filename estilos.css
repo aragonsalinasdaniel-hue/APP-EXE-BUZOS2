@@ -5,7 +5,7 @@ body { background-color: #141b24; color: #f8fafc; font-family: 'Bebas Neue', san
 
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+input[type=number] { -moz-appearance: textfield; }
 
 .oculto { display: none !important; }
 
@@ -125,7 +125,7 @@ td input:focus { border-color: #d93829; outline: none; background-color: #1e293b
   .grid-vehiculo { grid-template-columns: repeat(5, 1fr) !important; gap: 6px !important; }
   h3, label, span { color: #000 !important; }
   h3 { font-size: 14px !important; margin-bottom: 4px !important; }
-  th { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #666 !important; padding: 4px 2px !important; font-size: 12px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  th { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #666 !important; padding: 4px 2px !important; font-size: 12px !important; -webkit-print-color-adjust: exact; }
   td { background: #fff !important; color: #000 !important; border-color: #999 !important; padding: 3px 2px !important; font-size: 12px !important; }
   input, select { background: #fff !important; color: #000 !important; border-color: #999 !important; height: 24px !important; font-size: 12px !important; }
   .zona-trabajo { grid-template-columns: 1fr 185px !important; gap: 8px !important; margin-bottom: 8px !important; }
@@ -140,7 +140,7 @@ td input:focus { border-color: #d93829; outline: none; background-color: #1e293b
     background: #fff !important; color: #000 !important; border: 1px solid #999 !important; box-shadow: none !important; break-inside: avoid;
   }
   h3, label, span { color: #000 !important; }
-  th { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #666 !important;-webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  th { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #666 !important; -webkit-print-color-adjust: exact; }
   td, input, select { background: #fff !important; color: #000 !important; border-color: #999 !important; }
   .zona-trabajo { grid-template-columns: 1fr 200px !important; }
 }

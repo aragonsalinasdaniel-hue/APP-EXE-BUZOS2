@@ -452,8 +452,8 @@ function recalcularTodo() {
       bloqueFaltantes.classList.remove('oculto');
       btnCalcFaltantes.classList.add('oculto');
       cuerpoFaltantes.textContent = '';
-      if (bloqueoAutoPorSinNumero) {
-        cuerpoFaltantes.innerHTML = `<tr><td colspan="2" style="background:#7f1d1d; color:#fecaca; font-weight:bold; white-space:normal; font-size:0.76rem; padding:8px 6px; border:1px solid #ef4444;">⚠️ OPCIÓN NO DISPONIBLE: TODAVÍA HAY BUZOS SIN IDENTIFICAR. COMPLETE TODA LA TABLA O CAMBIE A MODO MANUAL.</td></tr>`;
+            if (bloqueoAutoPorSinNumero) {
+        cuerpoFaltantes.innerHTML = `<tr><td colspan="2" style="background:#7f1d1d; color:#fecaca; font-weight:bold; white-space:normal; font-size:0.76rem; padding:8px 6px; border:1px solid #ef4444;">${t('bloqueoAutoSinNum')}</td></tr>`;
       } else {
         const listaFalt = Object.keys(faltantesComprar).map(Number).sort((a, b) => a - b);
         if (listaFalt.length === 0) {
@@ -466,7 +466,6 @@ function recalcularTodo() {
           });
         }
       }
-
     } else if (modo === 'MANUAL') {
       bloqueFaltantes.classList.remove('oculto');
       btnCalcFaltantes.classList.remove('oculto');
@@ -510,19 +509,19 @@ function recalcularTodo() {
           });
         }
 
-                btnAplicarReparto.disabled = false;
+        btnAplicarReparto.disabled = false;
         textoAyudaAplicar.textContent = t('ayudaManualFaltantes');
       };
     }
   }
 
-   if (modo === 'PENDIENTE') {
+  if (modo === 'PENDIENTE') {
     contenedorBtnAplicar.classList.add('oculto');
   } else if (modo === 'AUTOMATICO') {
     contenedorBtnAplicar.classList.remove('oculto');
     if (bloqueoAutoPorSinNumero) {
       btnAplicarReparto.disabled = true;
-      textoAyudaAplicar.textContent = '⚠️ Opción no disponible: todavía hay buzos sin identificar. Complete toda la tabla o cambie a modo manual.';
+      textoAyudaAplicar.textContent = t('bloqueoAutoSinNum');
     } else {
       btnAplicarReparto.disabled = filasConDatos === 0;
       textoAyudaAplicar.textContent = filasConDatos > 0
@@ -538,10 +537,8 @@ function recalcularTodo() {
       : `${t('ayudaAsignaTodos')} (${manualesCompletos}/${filasConDatos}) ${t('ayudaParaActivar')}`;
   }
 }
-    
 
 btnAplicarReparto.addEventListener('click', () => {
-
   const modo = selModo.value;
   if (modo === 'PENDIENTE') return;
   const filas = Array.from(document.querySelectorAll('.fila-valvula'));
@@ -564,10 +561,10 @@ btnAplicarReparto.addEventListener('click', () => {
     if (!isNaN(nuevoBuzo)) {
       const buzoViejo = parseFloat(inBuzo.value);
       inBuzo.value = nuevoBuzo;
-      if (buzoViejo !== nuevoBuzo || tdEstado.textContent === 'FUERA DE RANGO' || tdEstado.textContent === 'BUENO') {
+      if (buzoViejo !== nuevoBuzo || tdEstado.textContent !== t('estExcelente')) {
         tr.dataset.pendienteRemedir = 'true';
         inLuz.value = '';
-        inLuz.placeholder = 'NUEVA';
+        inLuz.placeholder = t('phNuevaLuz');
       }
       cambiosAplicados++;
     }
@@ -583,6 +580,28 @@ btnAplicarReparto.addEventListener('click', () => {
 function esTextoSinNumero(valor) {
   const limpio = String(valor || '').trim().toUpperCase().replace(/\s+/g, '');
   return limpio === 'SIN' || limpio === 'S/N' || limpio === 'SN';
+}
+
+function traducirFilasSinNumero() {
+  const filasValvulas = Array.from(document.querySelectorAll('.fila-valvula'));
+  document.querySelectorAll('#cuerpo-sin-numero tr').forEach(filaSn => {
+    const inputs = filaSn.querySelectorAll('input');
+    if (inputs.length >= 4) {
+      inputs[0].placeholder = t('phSnBanco');
+      inputs[1].placeholder = t('phSnCil');
+      inputs[2].placeholder = t('admision');
+      inputs[3].placeholder = t('phSnPos');
+
+      const idxStr = filaSn.dataset.origenFila;
+      if (idxStr !== undefined && idxStr !== '' && filasValvulas[parseInt(idxStr)]) {
+        const celdas = filasValvulas[parseInt(idxStr)].querySelectorAll('td');
+        inputs[0].value = celdas[0] ? celdas[0].textContent.trim() : '';
+        inputs[1].value = celdas[1] ? celdas[1].textContent.trim().replace(new RegExp(t('cilindro'), 'i'), t('cilCorto')) : '';
+        inputs[2].value = celdas[2] ? celdas[2].textContent.trim() : '';
+        inputs[3].value = celdas[3] ? celdas[3].textContent.trim() : '';
+      }
+    }
+  });
 }
 
 function sincronizarFilaSinNumeroDesdeTabla(trValvula, indiceFila) {
@@ -606,7 +625,7 @@ function sincronizarFilaSinNumeroDesdeTabla(trValvula, indiceFila) {
 
   const celdas = trValvula.querySelectorAll('td');
   const bancoTxt = celdas[0] ? celdas[0].textContent.trim() : '';
-  const cilTxt = celdas[1] ? celdas[1].textContent.trim().replace(/CILINDRO/i, 'CIL') : '';
+  const cilTxt = celdas[1] ? celdas[1].textContent.trim().replace(new RegExp(t('cilindro'), 'i'), t('cilCorto')) : '';
   const arbolTxt = celdas[2] ? celdas[2].textContent.trim() : '';
   const posTxt = celdas[3] ? celdas[3].textContent.trim() : '';
 
@@ -672,6 +691,7 @@ function calcularBuzoSinNumero() {
 
 btnAgregarSn.addEventListener('click', () => {
   cuerpoSinNumero.appendChild(crearFilaSinNumero());
+  traducirFilasSinNumero();
 });
 
 function obtenerTrabajos() {
@@ -825,18 +845,18 @@ function renderizarModalTrabajos() {
   if (lista.length === 0) {
     const vacio = document.createElement('div');
     vacio.className = 'sin-trabajos';
-    vacio.textContent = 'AÚN NO TIENES TRABAJOS GUARDADOS.';
+    vacio.textContent = t('modalSinTrabajos');
     listaTrabajosGuardados.appendChild(vacio);
     return;
   }
 
-  lista.forEach(t => {
-    const tituloVeh = [t.vehiculo.marca, t.vehiculo.modelo, t.vehiculo.anio].filter(Boolean).join(' ') || 'VEHÍCULO SIN NOMBRE';
+  lista.forEach(trItem => {
+    const tituloVeh = [trItem.vehiculo.marca, trItem.vehiculo.modelo, trItem.vehiculo.anio].filter(Boolean).join(' ') || t('modalVehSinNombre');
     const sub = [
-      t.vehiculo.cliente ? `CLIENTE: ${t.vehiculo.cliente}` : '',
-      t.vehiculo.motor ? `MOTOR: ${t.vehiculo.motor}` : '',
-      `${t.config.cilindros} CIL (${t.config.unidad.toUpperCase()})`,
-      `GUARDADO: ${t.fecha}`
+      trItem.vehiculo.cliente ? `${t('modalCliente')} ${trItem.vehiculo.cliente}` : '',
+      trItem.vehiculo.motor ? `${t('modalMotor')} ${trItem.vehiculo.motor}` : '',
+      `${trItem.config.cilindros} ${t('cilCorto')} (${trItem.config.unidad.toUpperCase()})`,
+      `${t('modalGuardado')} ${trItem.fecha}`
     ].filter(Boolean).join('  •  ');
 
     const div = document.createElement('div');
@@ -857,22 +877,22 @@ function renderizarModalTrabajos() {
     const btnCargar = document.createElement('button');
     btnCargar.type = 'button';
     btnCargar.className = 'btn-accion btn-azul';
-    btnCargar.textContent = 'CONTINUAR';
+    btnCargar.textContent = t('modalBtnContinuar');
     btnCargar.addEventListener('click', () => {
-      cargarTrabajo(t);
+      cargarTrabajo(trItem);
       modalTrabajos.classList.add('oculto');
     });
 
     const btnBorrar = document.createElement('button');
     btnBorrar.type = 'button';
     btnBorrar.className = 'btn-accion btn-rojo';
-    btnBorrar.textContent = 'BORRAR';
+    btnBorrar.textContent = t('modalBtnBorrar');
     btnBorrar.addEventListener('click', () => {
-      const nueva = obtenerTrabajos().filter(item => item.id !== t.id);
+      const nueva = obtenerTrabajos().filter(item => item.id !== trItem.id);
       guardarListaTrabajos(nueva);
-      if (trabajoActualId === t.id) {
+      if (trabajoActualId === trItem.id) {
         trabajoActualId = null;
-        badgeTrabajoActual.textContent = 'TRABAJO NUEVO (SIN GUARDAR)';
+        badgeTrabajoActual.textContent = t('badgeNuevo');
         badgeTrabajoActual.classList.remove('badge-guardado');
       }
       renderizarModalTrabajos();
@@ -885,6 +905,7 @@ function renderizarModalTrabajos() {
     listaTrabajosGuardados.appendChild(div);
   });
 }
+
 btnTrabajos.addEventListener('click', () => {
   renderizarModalTrabajos();
   modalTrabajos.classList.remove('oculto');
@@ -939,7 +960,6 @@ selectoresConfig.forEach(el => {
   });
 });
 
-
 [selModo, admMin, admMax, admIdeal, escMin, escMax, escIdeal].forEach(el => {
   el.addEventListener('input', () => { if (sincronizarConfigNA()) { recalcularTodo(); calcularBuzoSinNumero(); } });
   el.addEventListener('change', () => { if (sincronizarConfigNA()) { recalcularTodo(); calcularBuzoSinNumero(); } });
@@ -970,7 +990,7 @@ cuerpoSinNumero.addEventListener('input', calcularBuzoSinNumero);
 
 btnReset.addEventListener('click', () => {
   trabajoActualId = null;
-  badgeTrabajoActual.textContent = 'TRABAJO NUEVO (SIN GUARDAR)';
+  badgeTrabajoActual.textContent = t('badgeNuevo');
   badgeTrabajoActual.classList.remove('badge-guardado');
   [vehCliente, vehMarca, vehModelo, vehAnio, vehMotor, admMin, admMax, admIdeal, escMin, escMax, escIdeal].forEach(i => i.value = '');
   if (txtObservaciones) txtObservaciones.value = '';
@@ -988,6 +1008,7 @@ btnReset.addEventListener('click', () => {
   cuerpoInventario.textContent = '';
   cuerpoSinNumero.textContent = '';
   cuerpoSinNumero.appendChild(crearFilaSinNumero());
+  traducirFilasSinNumero();
   sincronizarConfigNA();
 });
 
@@ -997,6 +1018,7 @@ listaTrabajosGuardados.addEventListener('click', () => {
 });
 
 actualizarContadorTrabajos();
+traducirFilasSinNumero();
 if (sincronizarConfigNA()) {
   construirTabla();
 }
