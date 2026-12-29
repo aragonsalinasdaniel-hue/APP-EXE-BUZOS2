@@ -1,5 +1,5 @@
 {
-  "name": "CALIBRADOR DE UZOS UNIVERSAL",
+  "name": "calibrador-buzos-universal",
   "version": "1.0.0",
   "description": "Calibrador de Buzos Universal",
   "main": "main.js",
@@ -10,7 +10,7 @@
 
   "build": {
     "appId": "com.sanalejo.calibradorbuzosuniversal",
-    "productName": "Calibrador de Buzos Universal",
+    "productName": "CALIBRADOR DE BUZOS UNIVERSAL",
     "win": {
       "target": "nsis",
       "icon": "icono.png"
