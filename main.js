@@ -1,13 +1,13 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
 
-const URL_OFICIAL = 'https://netlify.app';
+const URL_OFICIAL = 'https://' + 'calibrador-buzos-pc.netlify.app';
 
 function createWindow() {
   const mainWindow = new BrowserWindow({
     width: 1280,
     height: 820,
-    icon: path.join(__dirname, 'icono.ic'),
+    icon: path.join(__dirname, 'icono.ico'),
     autoHideMenuBar: true,
     webPreferences: {
       nodeIntegration: false,
