@@ -1,6 +1,7 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
 
+const URL_OFICIAL = 'https://calibrador-buzos-pc' + '.netlify.app';
 
 function createWindow() {
   const mainWindow = new BrowserWindow({
